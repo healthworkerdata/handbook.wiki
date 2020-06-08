@@ -1,4 +1,3 @@
-# Pre-Processed Survey Schema with sample data
 ### Data from custom survey and SurveyMonkey are converted into this data shape before dropped into Firehose, where it is converted into Parquet with the below schema. 
 ```javascript
 {
