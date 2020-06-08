@@ -1,1 +1,2 @@
-Welcome to the handbook wiki!
+### Overall Architecture
+![Architecture Diagram](https://i.imgur.com/SiiP061.png)
