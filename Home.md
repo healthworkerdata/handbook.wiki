@@ -5,6 +5,8 @@
 
 
 ### Phone Number Data Flow
+#### Pre-Processed Bucket: `phone-numbers-database bucket`
+#### Post-Processed Bucket: `phone-numbers-for-notification`
 1. Custom Survey submits a set of JSON phone number data into Firehose
 2. Firehose converts the JSON into Parquet using a [pre-defined schema](https://github.com/healthworkerdata/handbook/wiki/Phone-Number-Schema)
 3. The data is stored in the [S3 phone-numbers-database bucket](https://s3.console.aws.amazon.com/s3/buckets/phone-numbers-database/?region=us-east-1&tab=overview)
