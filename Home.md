@@ -1,10 +1,10 @@
 
 ![Architecture Diagram](https://i.imgur.com/SiiP061.png)
 # Overall Architecture
-### Survey Data Flow
+## Survey Data Flow
 
 
-### Phone Number Data Flow
+## Phone Number Data Flow
 #### Pre-Processed Bucket: `phone-numbers-database bucket`
 #### Post-Processed Bucket: `phone-numbers-for-notification`
 1. Custom Survey submits a set of JSON phone number data into Firehose
