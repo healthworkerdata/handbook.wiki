@@ -16,9 +16,11 @@
 
 
 # Scheduled Data Refresh Rates
-| on These Days 	| at Scheduled Time                                          	| it Triggers This Lambda                  	| Edit                                                                                               	|
-|---------------	|------------------------------------------------------------	|------------------------------------------	|----------------------------------------------------------------------------------------------------	|
-| Friday        	| 00:00:00 GMT<br>17:00:00 Pacific TIme<br>5 PM Pacific Time 	| Survey Monkey Lambda                     	| [Cloudwatch Rules](https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#rules:)         	|
-| Friday        	| 01:00:00 GMT<br>18:00:00 Pacific TIme<br>6 PM Pacific Time 	| Pivot Lambda                             	| [Cloudwatch Rules](https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#rules:)         	|
-| Friday        	| 02:00:00 GMT<br>19:00:00 Pacific TIme<br>7 PM Pacific Time 	| AWS Glue Crawler (Post-Processed Bucket) 	| [AWS Glue Crawler](https://console.aws.amazon.com/glue/home?region=us-east-1#catalog:tab=crawlers) 	|
-| Friday        	| 00:00:00 GMT<br>17:00:00 Pacific TIme<br>5 PM Pacific Time 	| Phone Number Lambda                      	| [Cloudwatch Rules](https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#rules:)         	|
+| on These Days 	| at Scheduled Time                                          	| it Triggers This Lambda                          	| Edit                                                                                               	|
+|---------------	|------------------------------------------------------------	|--------------------------------------------------	|----------------------------------------------------------------------------------------------------	|
+| Friday        	| 00:00:00 GMT<br>17:00:00 Pacific TIme<br>5 PM Pacific Time 	| Survey Monkey Lambda                             	| [Cloudwatch Rules](https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#rules:)         	|
+| Friday        	| 01:00:00 GMT<br>18:00:00 Pacific TIme<br>6 PM Pacific Time 	| Pivot Lambda                                     	| [Cloudwatch Rules](https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#rules:)         	|
+| Friday        	| 02:00:00 GMT<br>19:00:00 Pacific TIme<br>7 PM Pacific Time 	| AWS Glue Crawler (post-processed Bucket)         	| [AWS Glue Crawler](https://console.aws.amazon.com/glue/home?region=us-east-1#catalog:tab=crawlers) 	|
+|               	|                                                            	|                                                  	|                                                                                                    	|
+| Friday        	| 00:00:00 GMT<br>17:00:00 Pacific TIme<br>5 PM Pacific Time 	| AWS Glue Crawler (phone-numbers-database Bucket) 	| [AWS Glue Crawler](https://console.aws.amazon.com/glue/home?region=us-east-1#catalog:tab=crawlers) 	|
+| Friday        	| 01:00:00 GMT<br>18:00:00 Pacific TIme<br>6 PM Pacific Time 	| Phone Number Lambda                              	| [Cloudwatch Rules](https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#rules:)         	|
