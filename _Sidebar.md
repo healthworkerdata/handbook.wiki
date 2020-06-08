@@ -1,6 +1,4 @@
+# [Home](https://github.com/healthworkerdata/handbook/wiki)
 # Schemas
-<ul>
-    <li>[Pre Processed Survey Schema](https://github.com/healthworkerdata/handbook/wiki/Pre-Processed-Survey-Schema)</li>
-      <li>[Post Processed Survey Schema](https://github.com/healthworkerdata/handbook/wiki/Post-Processed-Survey-Schema)</li>
-  
-</ul>
+### [Pre Processed Survey Schema](https://github.com/healthworkerdata/handbook/wiki/Pre-Processed-Survey-Schema)
+### [Post Processed Survey Schema](https://github.com/healthworkerdata/handbook/wiki/Post-Processed-Survey-Schema)
