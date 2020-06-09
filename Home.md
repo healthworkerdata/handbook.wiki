@@ -1,6 +1,8 @@
 
 ![Architecture Diagram](https://i.imgur.com/SiiP061.png)
 # Overall Architecture
+#### Pre-Processed Bucket: `pre-processed`
+#### Post-Processed Bucket: `post-processed`
 ## Survey Data Flow
 #### Custom Form
 Upload individual submissions as JSON into Firehose
@@ -14,7 +16,7 @@ The `survey-monkey-lambda` is triggered to get all responses since a predefined 
 4. A Tableau connection can be made to Athena, where it can run queries against the data. 
 
 ## Phone Number Data Flow
-#### Pre-Processed Bucket: `phone-numbers-database bucket`
+#### Pre-Processed Bucket: `phone-numbers-database`
 #### Post-Processed Bucket: `phone-numbers-for-notification`
 1. Custom Survey submits a set of JSON phone number data into Firehose
 2. Firehose converts the JSON into Parquet using a [pre-defined schema](https://github.com/healthworkerdata/handbook/wiki/Phone-Number-Schema)
