@@ -2,7 +2,16 @@
 ![Architecture Diagram](https://i.imgur.com/SiiP061.png)
 # Overall Architecture
 ## Survey Data Flow
+#### Custom Form
+Upload individual submissions as JSON into Firehose
+#### SurveyMonkey
+The `survey-monkey-lambda` is triggered to get all responses since a predefined timeframe, in this case 7 days. Results are transformed into the same data shape as the custom survey (parquet-compliant) and uploaded into the Firehose stream
 
+#### Then
+1. The survey data in the Firehose stream is converted into Parquet format with the pre-defined Parquet schema in AWS Glue. Results are then dropped into a S3 `pre-processed` bucket
+2. The `pivot-lambda` is triggered to consolidate all the Parquet since the last success and pivots it. Results are then uploaded into a S3 bucket `post-processed`
+3. Glue crawlers run at scheduled time to process new data and update the Glue Data Catalog.
+4. A Tableau connection can be made to Athena, where it can run queries against the data. 
 
 ## Phone Number Data Flow
 #### Pre-Processed Bucket: `phone-numbers-database bucket`
