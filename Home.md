@@ -24,3 +24,6 @@
 |               	|                                                            	|                                                  	|                                                                                                    	|
 | Friday        	| 00:00:00 GMT<br>17:00:00 Pacific TIme<br>5 PM Pacific Time 	| AWS Glue Crawler (phone-numbers-database Bucket) 	| [AWS Glue Crawler](https://console.aws.amazon.com/glue/home?region=us-east-1#catalog:tab=crawlers) 	|
 | Friday        	| 01:00:00 GMT<br>18:00:00 Pacific TIme<br>6 PM Pacific Time 	| Phone Number Lambda                              	| [Cloudwatch Rules](https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#rules:)         	|
+
+## [Slack Notifications](https://github.com/healthworkerdata/handbook/wiki/Slack-Notifications)
+Matt!
