@@ -239,6 +239,11 @@ Output (Error):
 
 - If an error is encountered when making the request to the Slack API, no notification will be received and the error will be logged in the triggering lambda's CloudWatch Logs
 
+#### Potential Issues
+
+- Each triggering lambda needs to have the appropriate permissions to invoke the notification lambda, permissions will need to be updated when moving from DEV -> PRD, or potentially for other future changes
+- URL generation for links CloudWatch Logs might need to be updated when moving from DEV -> PRD
+
 #### To Test
 
-In the AWS Lambda console, create a test event that has the shape of a Lambda response object (above) and click 'Test'
+In the AWS Lambda console, create a test event that has the shape of a Lambda response object (above) and click 'Test'. Additionally, a notification should be sent each time any of the other lambdas are triggered for testing.
