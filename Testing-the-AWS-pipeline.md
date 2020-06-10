@@ -67,6 +67,10 @@ Output (Error):
 - If there's an error in the Parquet conversion (i.e. because of incomplete/incorrect survey data), a corrupted file is still placed in S3 bucket. However, the Pivot lambda accounts for these errors and should ignore corrupted files
 - All of the lambdas need to be using UTC (0 offset) timestamps to ensure no files are missed at any step
 
+#### To Test
+
+In the AWS Lambda console, create a test event that has the shape of a CRON trigger (above) and click 'Test'
+
 ---
 
 ### Pivot Lambda
@@ -100,7 +104,7 @@ If the lambda is triggered without an event time, the current timestamp at execu
 Lambda Response:
 
 ```node
-NULL; //Note: this lambda does not return a response object
+null //Note: this lambda does not return a response object
 ```
 
 Output (Success):
@@ -112,6 +116,10 @@ Output (Success):
 Output (Error):
 
 - If any errors are encountered in downloading files from S3, reading Parquet files and pivoting, or uploading final file to `post-processed` bucket, an `ERROR` notification will be send to Slack, and notes logged in CloudWatch Logs
+
+#### To Test
+
+In the AWS Lambda console, create a test event that has the shape of a CRON trigger (above) and click 'Test'
 
 ---
 
@@ -177,19 +185,60 @@ Successful Response Example:
 ```
 
 Output (Success):
+
 - A final CSV file for the specified time period will be uploaded to the S3 bucket `phone-numbers-for-notification`
-- A `SUCCESS` notification will be sent to Slack, including a link to the CSV file 
+- A `SUCCESS` notification will be sent to Slack, including a link to the CSV file
 
 Output (Error):
+
 - No CSV file will be uploaded to S3
 - An `ERROR` notification will be sent to Slack, as well as logged in the CloudWatch Logs
+
+#### To Test
+
+In the AWS Lambda console, create a test event that has the shape of a CRON trigger (above) and click 'Test'
 
 ---
 
 ### Notification Lambda
 
-Input: Lambda response 
+Input: Lambda Response (example):
 
 ```json
-{}
+{
+  "sender": "Survey Monkey Lambda",
+  "body": {
+    "status": "SUCCESS",
+    "message": "DATA_SENT_THROUGH_FIREHOSE",
+    "numOfProcessedResponses": 7
+  },
+  "logs": "2020/06/09/[$LATEST]758d3b658b914607b396aa212bf78161"
+}
 ```
+
+Environment Variables:
+
+```
+SLACK_URL = https://hooks.slack.com/services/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
+```
+
+Lambda is invoked by each of the other lambdas in the data pipeline when they finish executing. It constructs a message payload and sends a `POST` request to the Slack API to post a message in the connected channel.
+
+Lambda Response:
+
+```node
+null //Note: this lambda does not return a response object
+```
+
+Output (Success):
+
+- A message will be posted in the appropriate Slack channel with information on the outcome of the triggering lambda's execution.
+- The status will either be `SUCCESS` or `ERROR` based on the outcome, and it will include relevant information and links to CloudWatch Logs
+
+Output (Error):
+
+- If an error is encountered when making the request to the Slack API, no notification will be received and the error will be logged in the triggering lambda's CloudWatch Logs
+
+#### To Test
+
+In the AWS Lambda console, create a test event that has the shape of a Lambda response object (above) and click 'Test'
