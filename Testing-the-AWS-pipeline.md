@@ -97,10 +97,10 @@ Lambda takes survey response data from both SurveyMonkey and Custom Survey, cons
 
 If the lambda is triggered without an event time, the current timestamp at execution will be used.
 
-Successful Response Example:
+Lambda Response:
 
-```json
-
+```node
+NULL //Note: this lambda does not return a response object
 ```
 
 Output (Success):
@@ -111,7 +111,7 @@ Output (Success):
 
 Output (Error):
 
-- If any errors are encountered
+- If any errors are encountered in downloading files from S3, reading Parquet files and pivoting, or uploading final file to `post-processed` bucket, an `ERROR` notification will be send to Slack, and notes logged in CloudWatch Logs
 
 ---
 
@@ -131,6 +131,51 @@ input: CRON trigger
   "detail": {}
 }
 ```
+
+Environment Variables (default):
+```
+ATHENA_OUTPUT_LOCATION = s3://phone-numbers-for-notification/
+NUM_OF_DAYS_TO_EXTRACT = 7
+```
+
+Successful Response Example:
+```json
+{
+  "status": "SUCCESS",
+  "message": "COMPLETED_ATHENA_QUERY",
+  "outputLocation": "s3://phone-numbers-for-notification/300ee124-622e-41cb-ab77-5f6e9fb3c3be.csv",
+  "response": {
+    "QueryExecution": {
+      "QueryExecutionId": "300ee124-622e-41cb-ab77-5f6e9fb3c3be",
+      "Query": "SELECT DISTINCT phone_number FROM \"survey_results\".\"phone_numbers_database\" WHERE partition_0 = '2020' AND partition_1 = '05' AND partition_2 IN ('25', '26', '27', '28', '29', '30', '31')",
+      "StatementType": "DML",
+      "ResultConfiguration": {
+        "OutputLocation": "s3://phone-numbers-for-notification/300ee124-622e-41cb-ab77-5f6e9fb3c3be.csv"
+      },
+      "QueryExecutionContext": {},
+      "Status": {
+        "State": "SUCCEEDED",
+        "SubmissionDateTime": "2020-06-09T23:30:30.018Z",
+        "CompletionDateTime": "2020-06-09T23:30:30.965Z"
+      },
+      "Statistics": {
+        "EngineExecutionTimeInMillis": 773,
+        "DataScannedInBytes": 0,
+        "TotalExecutionTimeInMillis": 947,
+        "QueryQueueTimeInMillis": 121,
+        "QueryPlanningTimeInMillis": 613,
+        "ServiceProcessingTimeInMillis": 53
+      },
+      "WorkGroup": "primary"
+    }
+  }
+}
+```
+
+Output (Success):
+
+
+Output (Error):
 
 ---
 
