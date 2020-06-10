@@ -100,7 +100,7 @@ If the lambda is triggered without an event time, the current timestamp at execu
 Lambda Response:
 
 ```node
-NULL //Note: this lambda does not return a response object
+NULL; //Note: this lambda does not return a response object
 ```
 
 Output (Success):
@@ -133,12 +133,16 @@ input: CRON trigger
 ```
 
 Environment Variables (default):
+
 ```
 ATHENA_OUTPUT_LOCATION = s3://phone-numbers-for-notification/
 NUM_OF_DAYS_TO_EXTRACT = 7
 ```
 
+Lambda constructs and runs an AWS Athena query
+
 Successful Response Example:
+
 ```json
 {
   "status": "SUCCESS",
@@ -173,15 +177,18 @@ Successful Response Example:
 ```
 
 Output (Success):
-
+- A final CSV file for the specified time period will be uploaded to the S3 bucket `phone-numbers-for-notification`
+- A `SUCCESS` notification will be sent to Slack, including a link to the CSV file 
 
 Output (Error):
+- No CSV file will be uploaded to S3
+- An `ERROR` notification will be sent to Slack, as well as logged in the CloudWatch Logs
 
 ---
 
 ### Notification Lambda
 
-input: Lambda response
+Input: Lambda response 
 
 ```json
 {}
