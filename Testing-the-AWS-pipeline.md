@@ -1,0 +1,143 @@
+# Testing the AWS pipeline
+
+## Steps
+
+```
+SM lambda -> Firehose -> S3
+Custom survey -> Firehose -> S3
+
+S3 -> Pivot lambda -> S3
+
+S3 -> Glue crawler -> Phone Number lambda -> Athena -> S3
+```
+
+---
+
+### SurveyMonkey Lambda
+
+Input: CRON trigger
+
+```json
+{
+  "id": "cdc73f9d-aea9-11e3-9d5a-835b769c0d9c",
+  "detail-type": "Scheduled Event",
+  "source": "aws.events",
+  "account": "123456789012",
+  "time": "2020-06-04T00:00:00Z",
+  "region": "us-east-1",
+  "resources": ["arn:aws:events:us-east-1:123456789012:rule/ExampleRule"],
+  "detail": {}
+}
+```
+
+Environment Variables (default):
+
+```
+NUM_OF_DAYS_TO_EXTRACT = 7
+```
+
+Lambda makes a request to the SurveyMonkey API, fetching survey responses and survey details (for the 3 live versions of the survey) for the number of days specified (7 by default) up to the triggering event time.
+
+If for some reason the lambda is triggered without a time specified (e.g. when it is triggered manually), it will use the current timestamp at execution.
+
+Successful response example:
+
+```json
+{
+  "status": "SUCCESS",
+  "message": "DATA_SENT_THROUGH_FIREHOSE",
+  "numOfProcessedResponses": 7
+}
+```
+
+Output (Success):
+
+- If survey data is found for the specified time period, it is sent through Firehose for conversion to Parquet file format. Final Parquet files are sent to S3 bucket `pre-processed` in folders corresponding to date and time of survey submission (e.g. `2020/05/21/17/[parquet_file]`)
+- If no survey data is found, expect to see a note in the logs that data was fetched successfully, but that there was no data for the specified time period.
+- In both cases, a `SUCCESS` notification will be sent to Slack
+- CloudWatch Logs will show each fetch attempt to SurveyMonkey API and the results. If data is successfully fetched and sent through Firehose, the number of processed responses will be logged as well
+
+Output (Error):
+
+- If there are errors when fetching data from SurveyMonkey, an `ERROR` notification will be sent to Slack
+- If there's an error when converting a file to Parquet format in the Firehose step, a corrupted file will be sent to the `pre-processed` S3 bucket, under a folder called either `ERROR_format-conversion-failed` or `format-conversion-failed`
+
+#### Potential Issues
+
+- If there's an error in the Parquet conversion (i.e. because of incomplete/incorrect survey data), a corrupted file is still placed in S3 bucket. However, the Pivot lambda accounts for these errors and should ignore corrupted files
+- All of the lambdas need to be using UTC (0 offset) timestamps to ensure no files are missed at any step
+
+---
+
+### Pivot Lambda
+
+input: CRON trigger
+
+```json
+{
+  "id": "cdc73f9d-aea9-11e3-9d5a-835b769c0d9c",
+  "detail-type": "Scheduled Event",
+  "source": "aws.events",
+  "account": "123456789012",
+  "time": "2020-06-04T00:00:00Z",
+  "region": "us-east-1",
+  "resources": ["arn:aws:events:us-east-1:123456789012:rule/ExampleRule"],
+  "detail": {}
+}
+```
+
+Environment Variables(default):
+
+```
+S3_POST_PROCESSED_BUCKET_NAME = post-processed
+S3_PRE_PROCESSED_BUCKET_NAME = pre-processed
+```
+
+Lambda takes survey response data from both SurveyMonkey and Custom Survey, consolidates into one Parquet file, and performs a pivot transformation to a shape that can be used in data analysis. It looks into the S3 bucket `post-processed` to find the most recent successful upload, based on the `lastModified` property. It then collects any new file from the S3 bucket `pre-processed` that was created after the last successful upload and consolidates them into one Parquet file to be transformed.
+
+If the lambda is triggered without an event time, the current timestamp at execution will be used.
+
+Successful Response Example:
+
+```json
+
+```
+
+Output (Success):
+
+- Final consolidated Parquet file is uploaded to S3 bucket `post-processed` with a filename corresponding to the time of last success and the current time
+- If no new files were found between the time of last success and the triggering event time, nothing is uploaded to S3 and the lambda execution ends
+- In both cases, a `SUCCESS` notification is sent to Slack, and notes are logged in the CloudWatch Log stream
+
+Output (Error):
+
+- If any errors are encountered
+
+---
+
+### Phone Number Lambda
+
+input: CRON trigger
+
+```json
+{
+  "id": "cdc73f9d-aea9-11e3-9d5a-835b769c0d9c",
+  "detail-type": "Scheduled Event",
+  "source": "aws.events",
+  "account": "123456789012",
+  "time": "2020-06-04T00:00:00Z",
+  "region": "us-east-1",
+  "resources": ["arn:aws:events:us-east-1:123456789012:rule/ExampleRule"],
+  "detail": {}
+}
+```
+
+---
+
+### Notification Lambda
+
+input: Lambda response
+
+```json
+{}
+```
