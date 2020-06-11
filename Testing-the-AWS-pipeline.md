@@ -1,4 +1,3 @@
-# Testing the AWS pipeline
 
 ## Steps
 
