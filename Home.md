@@ -49,3 +49,9 @@ _The diagram shows the use of AWS Glue crawlers -- we don't need that anymore. I
 | Lambda        	| phoneNumberLambda              	| phoneNumberLambda                  	| This lambda triggers an Athena query against the phone numbers database table/data                                                                                                                                                                                                                        	|
 | IAM User      	| lambda-deployer                	| lambda-deployer                    	| This user and corresponding aws keys can be used to deploy any lambda functions in our Continuous Deployment pipeline                                                                                                                                                                                     	|
 | Slack Channel 	| dev-aws-notifications          	| prd-aws-notifications              	| The success & error results of all lambdas will be sent to these slack channels                                                                                                                                                                                                                           	|
+
+## Updating the code
+All repos (lambdas + survey-app) have Continuous Integration & Continuous Deployment. 
+- Pushes to branches that start with `bug/` or `feature/`, and Pull Request's open to `development` will trigger CI that runs the test suite
+- Pushes to `development` will trigger an automatic deployment to the `development` versions of that code. For example, pushes in the `pivot-lambda` `development` branch will update the lambda in the Development version of AWS. `development` changes in `survey-app` will deploy a new heroku site. 
+- Pushes to `master` will trigger an automatic deployment to the `master` versions of that code
