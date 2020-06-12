@@ -1,5 +1,3 @@
-# A non-developer's guide to making changes
-
 In this example, I'll fix a typo in the survey text, but you can follow these same steps for any change to the survey.
 
 1. Go to the `survey-app` repo on Github: [https://github.com/healthworkerdata/survey-app](https://github.com/healthworkerdata/survey-app). 
