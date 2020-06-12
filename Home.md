@@ -18,8 +18,8 @@ _The diagram shows the use of AWS Glue crawlers -- we don't need that anymore. I
 ## Phone Number Data Flow
 1. Custom Survey submits a set of JSON phone number data into Firehose
 2. Firehose converts the JSON into Parquet using a [pre-defined schema](https://github.com/healthworkerdata/handbook/wiki/Phone-Number-Schema)
-3. The data is stored in the [S3 phone-numbers-database bucket](https://s3.console.aws.amazon.com/s3/buckets/phone-numbers-database/?region=us-east-1&tab=overview)
-4. The phone number lambda is then triggered every week to run an AWS Athena query which will automatically output a CSV file into the [S3 phone-numbers-for-notification bucket](https://s3.console.aws.amazon.com/s3/buckets/phone-numbers-for-notification/?region=us-east-1&tab=overview)
+3. The data is stored in the S3 phone-numbers-database bucket
+4. The phone number lambda is then triggered every week to run an AWS Athena query which will automatically output a CSV file into the S3 phone-numbers-for-notification bucket
 5. Farooq is notified to grab the CSV file and use it to send the next set of text notifications
 
 ## Scheduled Data Refresh Rates
