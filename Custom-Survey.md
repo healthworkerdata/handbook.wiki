@@ -16,7 +16,8 @@
 # Adding Questions
 - To add a question, figure out the most-similarly-formatted question in the survey. For example, if I wanted to add a "do you like ice cream" question, I might choose "living separately," which is a yes/no question:
 
-- Find that question in `src/questions` under the file of the section it falls in. livingSeparately is in profile, which is also where I want to put my new question. 
+- Find that question in `src/questions` under the file of the section it falls in. `livingSeparately` is in `src/questions/profile`, which is also where I want to put my new question. 
+
 ```export const livingSeparately = (language) => {
   return createQuestion({
     name: 'livingSeparately',
@@ -37,7 +38,7 @@
 ```
 
 
-- Add the new question to the array at the bottom of the file that's being passed to `createQuestion`.
+- Add the new question to the list of questions at the bottom of the file:
 
 ```export const profileQuestions = {
   questions: [
@@ -56,7 +57,8 @@
   ],
 ```
 
-- Add the text to all of the existing translation files in `src/content/locales`. Use the question you're modeling after to figure out which fields you need to include.
+- Add the text to all of the existing translation files in `src/content/locales`. Reference the question you're modeling after to figure out which fields to include.
+
 ```
   },
   livingSeparately: {
@@ -72,6 +74,7 @@
     required: 'This question is required',
   },
 ```
+
 ```
   },
   likesIceCream: {
@@ -87,6 +90,7 @@
     required: 'This question is required',
   },
 ```
+
 ```
   likesIceCream: {
     name: 'likesIceCream',
@@ -101,11 +105,11 @@
     required: 'Esta pregunta es requerido',
   },
 ```
-- It's important that the keys for the question are the same in all languages. That's how the app finds the right text to display.
+- Note: it's important that the keys for the question are the same in all languages. That's how the app finds the right text to display.
 
 
 # Changing Question Order
-- To change the order of questions within a section of the app, simply rearrange the array of questions being passed to `createQuestion`. For example, if I wanted to move `likesIceCream` to be the first question, I would just move it to the top of the list here where we added it before:
+- To change the order of questions within a section of the app, simply rearrange the array of questions at the bottom of the file. For example, if I wanted to move `likesIceCream` to be the first question of the profile section, I would just move it to the top of the list here where we added it before:
 
 ```export const profileQuestions = {
   questions: [
@@ -124,7 +128,7 @@
   ],
 ```
 
-- If you want to move a question from one section to another, you'll need to move the question object into the other section's file, and then also add it to the quesiton array at the bottom of the file. For example, if I wanted to move ``likesIceCream``` to the health section, I'd move the question object into `src/questions/health`
+- If you want to move a question from one section to another, you'll need to move the question function into the other section's file, and then also add it to the question list at the bottom of the file. For example, if I wanted to move ``likesIceCream``` to the health section, I'd move the following into `src/questions/health`:
 
 ```export const likesIceCream = (language) => {
   return createQuestion({
