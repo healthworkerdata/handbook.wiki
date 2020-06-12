@@ -1,7 +1,5 @@
-Monica
+# How The Survey Works
 
-* HIgh level overview of How it works (info that would be useful for future maintainers / updaters)
-* Updating translations
-* Adding more questions
-* Moving order of questions
-* Editing skip logic
+- The survey is rendered in nested components. Specifically, index.js  —> Router —> App.js —> MultipartSurvey —> SurveyPage —Survey.
+- Each section of the survey contains a chunk of questions. Each question contains information that tells the component how to display it: question type, validation, where to go after input is submitted.
+- The text is stored separately from the components and the questions in the `content` folder.
